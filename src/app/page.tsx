@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Lantern from "~/components/atoms/Lantern";
 import MatchstickCursor from "~/components/atoms/MatchstickCursor";
@@ -12,7 +12,7 @@ interface LanternData {
   ropeLength: number;
 }
 
-const LANTERNS: LanternData[] = [
+const LANTERNS_DESKTOP: LanternData[] = [
   { id: 0, x: 8, ropeLength: 70 },
   { id: 1, x: 22, ropeLength: 110 },
   { id: 2, x: 35, ropeLength: 55 },
@@ -20,6 +20,13 @@ const LANTERNS: LanternData[] = [
   { id: 4, x: 65, ropeLength: 65 },
   { id: 5, x: 78, ropeLength: 120 },
   { id: 6, x: 92, ropeLength: 80 },
+];
+
+const LANTERNS_MOBILE: LanternData[] = [
+  { id: 0, x: 12, ropeLength: 50 },
+  { id: 1, x: 35, ropeLength: 80 },
+  { id: 2, x: 58, ropeLength: 40 },
+  { id: 3, x: 82, ropeLength: 65 },
 ];
 
 const LIGHT_THRESHOLD = 55;
@@ -30,18 +37,28 @@ function HomeContent() {
 
   const containerRef = useRef<HTMLDivElement>(null);
   const cursorPosRef = useRef({ x: -100, y: -100 });
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  const LANTERNS = isMobile ? LANTERNS_MOBILE : LANTERNS_DESKTOP;
 
   const [statuses, setStatuses] = useState<Record<number, "off" | "lit">>(
     () => {
       const initial: Record<number, "off" | "lit"> = {};
-      for (const l of LANTERNS) {
+      for (const l of LANTERNS_DESKTOP) {
         initial[l.id] = "off";
       }
       return initial;
     },
   );
 
-  const litCount = Object.values(statuses).filter((s) => s === "lit").length;
+  const litCount = LANTERNS.filter((l) => statuses[l.id] === "lit").length;
   const allLit = litCount === LANTERNS.length;
 
   const lightLantern = useCallback((id: number) => {
@@ -106,9 +123,11 @@ function HomeContent() {
 
       {/* Instruction text */}
       {!allLit && litCount === 0 && (
-        <div className="pointer-events-none absolute top-20 left-1/2 z-30 -translate-x-1/2 text-center">
-          <p className="animate-pulse font-amiri text-lg text-amber-200/60 md:text-xl">
-            Move your flame to light the lanterns ✨
+        <div className="pointer-events-none absolute top-16 left-1/2 z-30 w-full max-w-xs -translate-x-1/2 px-4 text-center sm:top-20 sm:max-w-none">
+          <p className="animate-pulse font-amiri text-base text-amber-200/60 sm:text-lg md:text-xl">
+            {isMobile
+              ? "Tap the lanterns to light them ✨"
+              : "Move your flame to light the lanterns ✨"}
           </p>
         </div>
       )}

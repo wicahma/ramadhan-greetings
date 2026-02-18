@@ -68,12 +68,12 @@ export default function FlameEffect({
   const spawnParticle = useCallback(
     (baseX: number, baseY: number, velX: number): Particle => {
       const spread = width * 0.15;
-      const maxLife = 20 + Math.random() * 25;
+      const maxLife = 35 + Math.random() * 40;
       return {
         x: baseX + (Math.random() - 0.5) * spread,
         y: baseY,
-        vx: (Math.random() - 0.5) * 0.8 - velX * 0.03,
-        vy: -(1.5 + Math.random() * 2.0) * intensity,
+        vx: (Math.random() - 0.5) * 0.5 - velX * 0.02,
+        vy: -(0.6 + Math.random() * 0.8) * intensity,
         life: 0,
         maxLife,
         size: (3 + Math.random() * 4) * intensity,
@@ -100,19 +100,19 @@ export default function FlameEffect({
     const baseY = height * 0.85;
 
     const animate = () => {
-      timeRef.current += 0.016 * flickerSpeed;
+      timeRef.current += 0.008 * flickerSpeed;
       ctx.clearRect(0, 0, width, height);
 
       // Laminar Flame Instability — flickering intensity
       const flicker =
         0.85 +
         0.15 *
-          (Math.sin(timeRef.current * 12) *
-            Math.sin(timeRef.current * 7.3) *
-            Math.cos(timeRef.current * 3.7));
+          (Math.sin(timeRef.current * 8) *
+            Math.sin(timeRef.current * 5) *
+            Math.cos(timeRef.current * 2.5));
 
       // Spawn particles — rate varies with flicker
-      const spawnCount = Math.floor(2 * intensity * (0.7 + flicker * 0.3));
+      const spawnCount = Math.floor(1.5 * intensity * (0.7 + flicker * 0.3));
       for (let i = 0; i < spawnCount; i++) {
         particlesRef.current.push(spawnParticle(baseX, baseY, velocityX));
       }

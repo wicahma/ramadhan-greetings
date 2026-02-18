@@ -72,17 +72,20 @@ export default function Lantern({
           />
         )}
 
-        {/* Flame above lantern */}
-        {isLit && (
-          <div className="relative -mb-3" style={{ zIndex: 2 }}>
+        {/* Flame above lantern — absolutely positioned to avoid layout shift */}
+        <div
+          className="absolute left-1/2 -translate-x-1/2"
+          style={{ top: "-28px", zIndex: 2, overflow: "visible" }}
+        >
+          {isLit && (
             <FlameEffect
-              width={24}
-              height={36}
+              width={28}
+              height={44}
               intensity={0.7}
-              flickerSpeed={1.2}
+              flickerSpeed={0.5}
             />
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Lantern SVG */}
         <svg
