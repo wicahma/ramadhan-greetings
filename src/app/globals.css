@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-amiri: var(--font-amiri);
+
+  /* Night sky palette */
+  --color-night-900: #060818;
+  --color-night-800: #0B1026;
+  --color-night-700: #111A3A;
+
+  /* Flame & gold */
+  --color-gold: #F7D060;
+  --color-flame-hot: #FFF5CC;
+  --color-flame-mid: #FFB830;
+  --color-flame-cool: #FF6A00;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #060818;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Night sky gradient */
+.night-sky {
+  background: linear-gradient(
+    180deg,
+    #060818 0%,
+    #0B1026 30%,
+    #111A3A 60%,
+    #0D1530 100%
+  );
+}
+
+/* Stars */
+.stars-container {
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 25% 35%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 40% 10%, rgba(255, 255, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 55% 25%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 45%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 85% 12%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 15% 55%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 32% 65%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 60% 50%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 75% 70%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 90% 55%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 5% 80%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 48% 85%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 20% 90%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 82% 88%, rgba(255, 255, 255, 0.3), transparent);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+/* Lantern glow shadow utility */
+.drop-shadow-lantern-glow {
+  filter:
+    drop-shadow(0 0 8px rgba(255, 200, 60, 0.6))
+    drop-shadow(0 0 20px rgba(255, 160, 30, 0.4))
+    drop-shadow(0 0 40px rgba(255, 120, 0, 0.2));
 }
